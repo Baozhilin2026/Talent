@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天赋测试工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        neutral: '#6B7280',
+                        light: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .btn-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen font-sans text-dark">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- 应用标题 -->
+        <header class="text-center mb-12">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-primary mb-4">天赋测试工具</h1>
+            <p class="text-neutral text-lg max-w-2xl mx-auto">探索你的潜在天赋，发现你的独特优势。这个测试包含40道题目，将评估你的10种核心天赋能力。</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="bg-white rounded-2xl card-shadow p-6 md:p-8 mb-8">
+            <!-- 欢迎界面 -->
+            <div id="welcome-screen" class="text-center">
+                <div class="mb-8 text-5xl text-primary/20">
+                    <i class="fa fa-lightbulb-o"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">准备开始测试</h2>
+                <p class="text-neutral mb-8 max-w-2xl mx-auto">
+                    这个测试将评估以下10种天赋类型：语言、逻辑-算数、空间、内省、人际、身体-动觉、音乐、自然、创造和美学。
+                    请根据你的实际情况和感受选择最符合你的选项。
+                </p>
+                <button id="start-test" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full btn-hover">
+                    开始测试
+                </button>
+            </div>
+
+            <!-- 测试界面 -->
+            <div id="test-screen" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="text-neutral">
+                        <span id="current-question">1</span>/40 题
+                    </div>
+                    <div class="w-3/5 bg-gray-200 rounded-full h-2.5">
+                        <div id="progress-bar" class="bg-primary h-2.5 rounded-full" style="width: 2.5%"></div>
+                    </div>
+                </div>
+
+                <div id="question-container" class="mb-8">
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold mb-6">问题文本将在这里显示</h3>
+                    <div id="options-container" class="space-y-3">
+                        <!-- 选项将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+
+                <div class="flex justify-between">
+                    <button id="prev-btn" class="bg-gray-200 hover:bg-gray-300 text-dark font-bold py-2 px-6 rounded-full btn-hover" disabled>
+                        <i class="fa fa-arrow-left mr-2"></i>上一题
+                    </button>
+                    <button id="next-btn" class="bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-full btn-hover">
+                        下一题<i class="fa fa-arrow-right ml-2"></i>
+                    </button>
+                    <button id="submit-btn" class="hidden bg-secondary hover:bg-secondary/90 text-white font-bold py-2 px-6 rounded-full btn-hover">
+                        提交结果<i class="fa fa-check ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 结果界面 -->
+            <div id="results-screen" class="hidden">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">你的天赋评估结果</h2>
+
+                <!-- 结果摘要 -->
+                <div id="results-summary" class="mb-8">
+                    <!-- 结果摘要将通过JavaScript动态生成 -->
+                </div>
+
+                <!-- 图表容器 -->
+                <div class="mb-8">
+                    <canvas id="talent-chart" height="300"></canvas>
+                </div>
+
+                <div class="text-center">
+                    <button id="restart-test" class="bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-full btn-hover">
+                        重新测试
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="text-center text-neutral text-sm">
+            <p>天赋测试工具 &copy; 2025 | 为个人成长和自我认知设计</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
